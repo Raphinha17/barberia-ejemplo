@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Genera el reel en MP4. Sin dependencias de npm: usa Chromium y ffmpeg.
 // Uso: node reels/render.js [ruta/config.js] [salida.mp4]
+// Audio y subtítulos son opcionales: reel.musica, reel.voz y reel.guion.
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
@@ -8,6 +9,7 @@ const vm = require("node:vm");
 const { spawn, spawnSync } = require("node:child_process");
 const { pathToFileURL } = require("node:url");
 const { once } = require("node:events");
+const { prepararAudio, argumentosAudio } = require("./audio.js");
 
 const FPS = 30;
 const rutaConfig = path.resolve(process.argv[2] || path.join(__dirname, "..", "config.js"));
@@ -100,15 +102,24 @@ async function main() {
       throw new Error("reel.html no pudo prepararse. Revisa reel.servicios (3 nombres existentes) y galeria.");
     }
     await evaluar("window.listo");
-    const cuadros = Math.round((await evaluar("window.DURACION")) * FPS);
+    const duracion = await evaluar("window.DURACION");
+    const cuadros = Math.round(duracion * FPS);
 
-    // Sin pista de audio (-an).
+    // Sin música ni voz el video sale sin pista de audio (-an).
+    const audio = prepararAudio(N.reel || {}, path.dirname(rutaConfig), perfil, duracion);
+    if (audio.lista.length) {
+      console.log(`Subtítulos (${audio.metodo}):`);
+      for (const s of audio.lista) console.log(`  ${s.de.toFixed(2).padStart(5)} – ${s.a.toFixed(2).padStart(5)}  ${s.texto}`);
+      await evaluar(`window.ponerSubtitulos(${JSON.stringify(audio.lista)})`);
+    }
+    const { entradas, salida: opcionesAudio } = argumentosAudio(audio, duracion);
+
     ffmpeg = spawn("ffmpeg", [
-      "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-i", "-",
+      "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-i", "-", ...entradas,
       "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
       "-c:v", "libx264", "-preset", "slow", "-crf", "20",
       "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
-      "-an", "-movflags", "+faststart", temporal
+      ...opcionesAudio, "-movflags", "+faststart", temporal
     ], { stdio: ["pipe", "inherit", "inherit"] });
     const fin = new Promise((ok, mal) => {
       ffmpeg.on("error", mal);

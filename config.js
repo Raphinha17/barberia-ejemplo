@@ -35,7 +35,16 @@ window.NEGOCIO = {
   reel: {
     servicios: ["Corte clásico", "Fade o degradado", "Corte + barba"],
     cierre: "Aparta tu lugar",
-    aviso: "Negocio de ejemplo"
+    aviso: "Negocio de ejemplo",
+
+    // Opcionales. Rutas relativas a este archivo; "" = sin ese audio.
+    // Usa solo audio que tengas derecho a publicar.
+    musica: "", // p. ej. "audio/musica.mp3"
+    voz: "",    // p. ej. "audio/voz.wav" (máximo 15 s)
+    // Subtítulos; [] = sin subtítulos. Dos formas (no las mezcles):
+    //   ["Primera frase.", "Segunda frase."]  -> se acomodan solos según la voz
+    //   [{ texto: "Primera frase.", inicio: 0.5, fin: 3.2 }]  -> segundos exactos
+    guion: []
   },
 
   // Un renglón por día: 0 = domingo ... 6 = sábado.

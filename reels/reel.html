@@ -59,6 +59,16 @@ body { background: var(--carbon); color: var(--crema); font: 600 44px/1.3 "Frank
 #nombre-cierre { position: absolute; left: 200px; width: 760px; top: 1520px; font-size: 40px; }
 
 #aviso { position: absolute; z-index: 5; left: 50%; top: 150px; transform: translateX(-50%); white-space: nowrap; padding: 6px 24px; background: var(--carbon); color: var(--crema); font-size: 30px; }
+/* Subtítulos. Cuando los hay, el contenido sube para dejarles espacio. */
+#sub[hidden] { display: none !important; }
+#sub { position: absolute; z-index: 6; left: 60px; width: 880px; bottom: 270px; display: flex; justify-content: center; text-align: center; }
+#sub span { padding: 20px 34px 24px; background: var(--carbon); color: var(--crema); border: 6px solid var(--crema); box-shadow: 12px 12px 0 var(--carbon); font-weight: 900; font-size: 66px; line-height: 1.15; text-wrap: balance; }
+.con-sub #ciudad, .con-sub #nombre-cierre { display: none; }
+.con-sub #e1 .foto { height: 660px; }
+.con-sub #ticket-sombra { top: 330px; }
+.con-sub #e4 .foto { height: 450px; top: 210px; }
+.con-sub #e4 .titulo { top: 730px; }
+.con-sub #boton { top: 1180px; }
 /* Grano */
 body::after { content: ""; position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: .13;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"); }
@@ -91,6 +101,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 10; pointer-event
     <p id="nombre-cierre"></p>
   </section>
   <p id="aviso"></p>
+  <div id="sub" hidden><span></span></div>
 
 <script>
 (() => {
@@ -164,7 +175,17 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 10; pointer-event
   const CORTES = [0, 3.8, 6.2, 11.2, 15]; // inicio de cada escena y final
   window.DURACION = CORTES.at(-1);
 
+  // render.js entrega los subtítulos ya con sus tiempos: [{ texto, de, a }].
+  let subtitulos = [];
+  window.ponerSubtitulos = (lista) => {
+    subtitulos = lista;
+    document.body.classList.toggle("con-sub", lista.length > 0);
+  };
+
   window.pintar = (t) => {
+    const actual = subtitulos.find((s) => t >= s.de && t < s.a);
+    $("sub").hidden = !actual;
+    if (actual) $("sub").firstElementChild.textContent = actual.texto;
     const n = Math.min(3, CORTES.findLastIndex((c) => t >= c));
     document.querySelectorAll(".escena").forEach((e, i) => { e.style.display = i === n ? "block" : "none"; });
     const u = t - CORTES[n];

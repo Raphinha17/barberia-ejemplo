@@ -13,11 +13,13 @@ Para verla en tu compu, abre `index.html` en el navegador.
 
 ## Reel para redes
 
-`node reels/render.js` genera un MP4 vertical de 15 s (1080 × 1920, sin audio) en `reels/`, con el nombre del negocio como nombre de archivo. Necesitas Node 22 o más nuevo, Chromium y ffmpeg.
+`node reels/render.js` genera un MP4 vertical de 15 s (1080 × 1920, con audio opcional) en `reels/`, con el nombre del negocio como nombre de archivo. Necesitas Node 22 o más nuevo, Chromium y ffmpeg.
 
 - **Datos:** salen de `config.js`: nombre, ciudad, precios y la sección `reel`. Las fotos son las de `galeria`, en su orden (la 1 abre; la 2, 6 y 3 van rápidas; la 4 acompaña al ticket y la 5 cierra).
 - **Otro negocio:** `node reels/render.js ruta/a/otro-config.js reels/otro.mp4`. Las rutas de `galeria` se buscan junto a ese archivo; los colores y fuentes son los de este proyecto.
-- **Vista previa:** abre `reels/reel.html` en el navegador (usa `config.js`).
+- **Audio:** en `reel`, `musica` y `voz` son rutas opcionales. La música se aplica a -18 dB, con fade out de 1 s, y se repite si es corta. La voz se normaliza a -16 LUFS, empieza en el segundo 0 y debe durar máximo 15 s; la música baja mientras habla. Sin ambas, el MP4 no lleva pista de audio. Usa solo audio que tengas derecho a publicar.
+- **Subtítulos:** `reel.guion` es una lista de frases o de `{ texto, inicio, fin }` en segundos. Con frases y voz, si las pausas (de 0.3 s o más) separan tantos tramos como frases, cada frase usa un tramo. Si no coinciden, el reparto es aproximado y la terminal lo avisa. El render imprime los tiempos. El guion no genera la voz.
+- **Vista previa:** abre `reels/reel.html` en el navegador (usa `config.js`; no incluye audio ni subtítulos).
 - **Diseño y tiempos:** están en `reels/reel.html` (`CORTES` marca el inicio de cada escena).
 
 ## Publícala en GitHub Pages

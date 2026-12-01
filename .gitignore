@@ -19,3 +19,4 @@ node_modules/
 # Reels a medio generar
 *.parcial.mp4
 reels/*.mp4
+audio/
