@@ -48,13 +48,14 @@ window.NEGOCIO = {
   // Lo que se busca en Google Maps: dirección, nombre del local o "latitud,longitud".
   mapa: "Plaza Principal, Montemorelos, Nuevo León",
 
-  // Usa fotos .webp o .jpg de unos 800 x 800 px.
+  // Usa fotos .webp o .jpg de máximo 1200 px y menos de 150 KB.
+  // Si las cambias, actualiza también CREDITOS.md.
   galeria: [
-    { src: "img/foto-1.svg", alt: "Corte degradado" },
-    { src: "img/foto-2.svg", alt: "Arreglo de barba" },
-    { src: "img/foto-3.svg", alt: "Interior de la barbería" },
-    { src: "img/foto-4.svg", alt: "Herramientas de trabajo" },
-    { src: "img/foto-5.svg", alt: "Corte clásico" },
-    { src: "img/foto-6.svg", alt: "Sillón de barbero" }
+    { src: "img/foto-1.webp", alt: "Sillón de barbero rojo con crema junto a una cómoda de madera" },
+    { src: "img/foto-2.webp", alt: "Corte de cerca: una máquina hace el degradado mientras una mano sostiene el cabello" },
+    { src: "img/foto-3.webp", alt: "Sillón de barbero negro con detalles cromados sobre piso de madera" },
+    { src: "img/foto-4.webp", alt: "Tijeras de corte, tijeras de entresacar y navaja sobre una barra de madera" },
+    { src: "img/foto-5.webp", alt: "Brocha y tazón metálicos junto a dos navajas sobre una toalla oscura" },
+    { src: "img/foto-6.webp", alt: "Manos de barbero trabajando un corte con peine y máquina" }
   ]
 };

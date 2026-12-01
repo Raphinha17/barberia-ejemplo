@@ -36,4 +36,6 @@ En `config.js`, pon en `url` la dirección pública de tu página. Si quieres qu
 
 ## Créditos
 
+Fotos de Unsplash y Pexels: autores y licencias en [CREDITOS.md](CREDITOS.md).
+
 Fuentes Alfa Slab One y Libre Franklin, con licencia SIL OFL 1.1 (ver `fonts/`).
