@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- build:meta (lo genera build.js, no lo edites a mano) -->
+  <title>Barbería El Naranjo | Montemorelos, N.L.</title>
+  <meta name="description" content="Barbería en Montemorelos: cortes, barba y más. Agenda tu cita por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Barbería El Naranjo">
+  <meta property="og:title" content="Barbería El Naranjo | Montemorelos, N.L.">
+  <meta property="og:description" content="Barbería en Montemorelos: cortes, barba y más. Agenda tu cita por WhatsApp.">
+  <!-- /build:meta -->
+  <meta name="theme-color" content="#a8420c">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/alfa-slab-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <noscript><p class="aviso">Activa JavaScript para ver la información del negocio.</p></noscript>
+
+  <header class="hero">
+    <div class="poste" aria-hidden="true"></div>
+    <div class="hero-cuerpo">
+      <h1 id="nombre" data-texto="nombre"></h1>
+      <p class="hero-eslogan" data-texto="eslogan"></p>
+      <div class="hero-acciones">
+        <a class="boton" id="boton-hero" data-whatsapp target="_blank" rel="noopener">Agenda por WhatsApp</a>
+        <a class="enlace" href="#servicios">Ve los precios</a>
+      </div>
+      <p class="letrero" id="estado" hidden><strong></strong> <span></span></p>
+    </div>
+  </header>
+
+  <main>
+    <section id="servicios" class="precios">
+      <h2>Precios</h2>
+      <div class="ticket-sombra">
+        <div class="ticket">
+          <p class="ticket-cabeza" data-texto="nombre"></p>
+          <ul id="lista-servicios"></ul>
+          <p class="ticket-pie">Aparta tu lugar por <a data-whatsapp target="_blank" rel="noopener">WhatsApp</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="horario" class="horario">
+      <h2>Horario</h2>
+      <table><tbody id="tabla-horario"></tbody></table>
+    </section>
+
+    <section id="galeria" class="trabajos">
+      <h2>Galería</h2>
+      <div class="galeria" id="lista-galeria"></div>
+    </section>
+
+    <section id="ubicacion" class="ubicacion">
+      <h2>Cáele</h2>
+      <div class="ubicacion-datos">
+        <p class="direccion" data-texto="direccion"></p>
+        <a class="boton" id="como-llegar" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <iframe id="mapa" class="mapa" title="Mapa de ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <section id="instagram" class="instagram">
+      <p>Mira los cortes más recientes en Instagram</p>
+      <a id="enlace-instagram" target="_blank" rel="noopener"></a>
+    </section>
+  </main>
+
+  <footer>
+    <p><span data-texto="nombre"></span>, <span data-texto="ciudad"></span></p>
+    <p>© <span id="anio"></span></p>
+    <p><strong>Página de ejemplo</strong></p>
+  </footer>
+
+  <a class="boton flotante" id="flotante" data-whatsapp target="_blank" rel="noopener">WhatsApp</a>
+</body>
+</html>

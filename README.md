@@ -1,0 +1,39 @@
+# Landing para barbería
+
+Página estática de ejemplo (HTML, CSS y JS, sin frameworks). **Barbería El Naranjo** es un negocio de ejemplo y sus datos hay que cambiarlos antes de usar la página con un cliente.
+
+## Personalízala
+
+1. Edita los datos en `config.js`.
+2. Pon tus fotos en `img/` y actualiza `galeria` (el diseño está pensado para seis).
+3. Corre `node build.js` para escribir en `index.html` el título, la descripción y las etiquetas Open Graph. Hazlo cada vez que cambies `config.js` (necesitas Node; no hay que instalar dependencias).
+4. Para un cliente real, borra "Página de ejemplo" del pie en `index.html`.
+
+Para verla en tu compu, abre `index.html` en el navegador.
+
+## Publícala en GitHub Pages
+
+1. Crea en GitHub un repositorio vacío (sin README). Con el plan gratuito debe ser público.
+2. En la carpeta del proyecto, cambia `USUARIO` y `REPOSITORIO` y corre:
+
+   ```bash
+   git add .
+   git commit -m "Primera versión de la landing"
+   git remote add origin https://github.com/USUARIO/REPOSITORIO.git
+   git push -u origin main
+   ```
+
+3. En el repositorio, entra a **Settings → Pages**.
+4. En **Build and deployment**, en **Source**, elige **Deploy from a branch**.
+5. Elige la rama **main** y la carpeta **/ (root)**, y da clic en **Save**.
+6. Espera unos minutos. Tu página quedará en `https://USUARIO.github.io/REPOSITORIO/`.
+
+GitHub Pages no corre `build.js`: córrelo tú y sube el `index.html` actualizado.
+
+## Vista previa al compartir
+
+En `config.js`, pon en `url` la dirección pública de tu página. Si quieres que la vista previa tenga imagen, guarda un `.jpg` o `.png` de 1200 × 630 px (por ejemplo, `img/compartir.jpg`) y ponlo en `imagenCompartir`. Luego corre `node build.js`, haz commit y push. Sin `url` no se generan `og:url` ni `og:image`.
+
+## Créditos
+
+Fuentes Alfa Slab One y Libre Franklin, con licencia SIL OFL 1.1 (ver `fonts/`).
