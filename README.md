@@ -11,6 +11,15 @@ Página estática de ejemplo (HTML, CSS y JS, sin frameworks). **Barbería El Na
 
 Para verla en tu compu, abre `index.html` en el navegador.
 
+## Reel para redes
+
+`node reels/render.js` genera un MP4 vertical de 15 s (1080 × 1920, sin audio) en `reels/`, con el nombre del negocio como nombre de archivo. Necesitas Node 22 o más nuevo, Chromium y ffmpeg.
+
+- **Datos:** salen de `config.js`: nombre, ciudad, precios y la sección `reel`. Las fotos son las de `galeria`, en su orden (la 1 abre; la 2, 6 y 3 van rápidas; la 4 acompaña al ticket y la 5 cierra).
+- **Otro negocio:** `node reels/render.js ruta/a/otro-config.js reels/otro.mp4`. Las rutas de `galeria` se buscan junto a ese archivo; los colores y fuentes son los de este proyecto.
+- **Vista previa:** abre `reels/reel.html` en el navegador (usa `config.js`).
+- **Diseño y tiempos:** están en `reels/reel.html` (`CORTES` marca el inicio de cada escena).
+
 ## Publícala en GitHub Pages
 
 1. Crea en GitHub un repositorio vacío (sin README). Con el plan gratuito debe ser público.

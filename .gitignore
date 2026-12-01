@@ -15,3 +15,7 @@ node_modules/
 # Herramientas locales
 .claude/settings.local.json
 .playwright-mcp/
+
+# Reels a medio generar
+*.parcial.mp4
+reels/*.mp4

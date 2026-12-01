@@ -10,8 +10,8 @@ window.NEGOCIO = {
   // Para la vista previa al compartir el enlace (las usa build.js).
   // url: dirección pública completa, p. ej. "https://usuario.github.io/repositorio/".
   // imagenCompartir: ruta a un .jpg o .png de 1200 x 630 px, p. ej. "img/compartir.jpg".
-  url: "",
-  imagenCompartir: "",
+  url: "https://raphinha17.github.io/barberia-ejemplo/",
+  imagenCompartir: "img/compartir.jpg",
 
   // Solo dígitos, con lada de país (52) + 10 dígitos. Cambia este número falso.
   whatsapp: "528260000000",
@@ -29,6 +29,14 @@ window.NEGOCIO = {
     { nombre: "Corte infantil", detalle: "Hasta 12 años", precio: 130 },
     { nombre: "Delineado de ceja", detalle: "Con navaja", precio: 50 }
   ],
+
+  // Reel (node reels/render.js). servicios: 3 nombres escritos igual que arriba.
+  // cierre: frase grande final. aviso: letrero fijo arriba; "" para quitarlo.
+  reel: {
+    servicios: ["Corte clásico", "Fade o degradado", "Corte + barba"],
+    cierre: "Aparta tu lugar",
+    aviso: "Negocio de ejemplo"
+  },
 
   // Un renglón por día: 0 = domingo ... 6 = sábado.
   // Cada turno es ["apertura", "cierre"] en formato de 24 horas, sin pasar de medianoche.

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Reel</title>
+<!-- Lienzo de 1080 x 1920. Todo se calcula a partir del tiempo: pintar(segundos). -->
+<style>
+@font-face { font-family: "Alfa"; src: url("../fonts/alfa-slab-one.woff2") format("woff2"); }
+@font-face { font-family: "Franklin"; src: url("../fonts/libre-franklin.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --naranja: #a8420c; --carbon: #201d1b; --crema: #f1e4c8;
+  --franjas: repeating-linear-gradient(-45deg,
+    var(--naranja) 0 34px, var(--crema) 34px 68px, var(--carbon) 68px 102px, var(--crema) 102px 136px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { background: var(--carbon); color: var(--crema); font: 600 44px/1.3 "Franklin", Arial, sans-serif; }
+.escena { position: absolute; inset: 0; overflow: hidden; display: none; }
+.foto { position: absolute; overflow: hidden; border: 10px solid var(--carbon); box-shadow: 20px 20px 0 var(--carbon); background: var(--carbon); }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.poste { position: absolute; top: 0; bottom: 0; width: 92px; overflow: hidden; border-inline: 10px solid var(--carbon); }
+.poste i { position: absolute; inset: -200px 0 0; background: var(--franjas); }
+.titulo { font: 400 100px/1 "Alfa", Georgia, serif; text-shadow: .05em .05em 0 var(--carbon); }
+.titulo span { display: block; width: max-content; transform-origin: left center; }
+.titulo span:nth-child(even) { margin-left: auto; transform-origin: right center; }
+
+/* 1. Nombre */
+#e1 { background: var(--naranja); }
+#e1 .poste { right: 36px; }
+#e1 .titulo { position: absolute; left: 60px; width: 840px; bottom: 1270px; }
+#e1 .foto { left: 60px; width: 840px; top: 730px; height: 780px; }
+#ciudad { position: absolute; left: 60px; top: 1570px; padding: 14px 30px; background: var(--crema); color: var(--carbon); font-weight: 800; }
+
+/* 2. Fotos rápidas */
+#e2 .foto { inset: 0; border: 0; box-shadow: none; }
+#e2 .franja { position: absolute; left: 0; right: 0; height: 70px; background: var(--franjas); border-block: 10px solid var(--carbon); }
+
+/* 3. Ticket */
+#e3 { background: var(--carbon); }
+#e3 .foto { left: 0; top: 0; width: 1080px; height: 620px; border-width: 0 0 14px; border-color: var(--naranja); box-shadow: none; }
+#ticket-sombra { position: absolute; left: 70px; width: 880px; top: 480px; filter: drop-shadow(22px 22px 0 var(--naranja)); }
+#ticket { background: var(--crema); color: var(--carbon); padding: 70px 56px 64px;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 44px 22px repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 44px 22px repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 44px) no-repeat; }
+#ticket-cabeza { font: 400 56px/1.15 "Alfa", Georgia, serif; padding-bottom: 30px; border-bottom: 9px double var(--carbon); }
+#ticket li { list-style: none; padding: 40px 0 36px; border-bottom: 5px dashed var(--carbon); }
+#ticket h3 { font-size: 52px; font-weight: 800; line-height: 1.15; }
+#ticket .renglon { display: flex; align-items: baseline; gap: 20px; margin-top: 12px; }
+#ticket .puntos { flex: 1; border-bottom: 8px dotted var(--carbon); }
+#ticket .precio { font: 400 92px/1 "Alfa", Georgia, serif; color: var(--naranja); display: inline-block; }
+
+/* 4. Cierre */
+#e4 { background: var(--naranja); }
+#e4 .poste { left: 36px; }
+#e4 .foto { left: 200px; width: 770px; top: 220px; height: 600px; }
+#e4 .titulo { position: absolute; left: 200px; width: 760px; top: 900px; }
+#boton { position: absolute; left: 200px; white-space: nowrap; top: 1310px; padding: 38px 34px; background: var(--crema); color: var(--carbon); border: 10px solid var(--carbon); font-weight: 900; font-size: 54px; line-height: 1.15; }
+#nombre-cierre { position: absolute; left: 200px; width: 760px; top: 1520px; font-size: 40px; }
+
+#aviso { position: absolute; z-index: 5; left: 50%; top: 150px; transform: translateX(-50%); white-space: nowrap; padding: 6px 24px; background: var(--carbon); color: var(--crema); font-size: 30px; }
+/* Grano */
+body::after { content: ""; position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: .13;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"); }
+</style>
+<script>
+  // render.js entrega los datos. Si abres este archivo en el navegador, usa ../config.js.
+  if (!window.NEGOCIO) document.write('<script src="../config.js"><\/script>');
+</script>
+</head>
+<body>
+  <section class="escena" id="e1">
+    <div class="poste"><i></i></div>
+    <h1 class="titulo" id="titulo"></h1>
+    <div class="foto"><img data-foto="0" alt=""></div>
+    <p id="ciudad"></p>
+  </section>
+  <section class="escena" id="e2">
+    <div class="foto"><img id="rapida" alt=""></div>
+    <div class="franja" id="franja"></div>
+  </section>
+  <section class="escena" id="e3">
+    <div class="foto"><img data-foto="3" alt=""></div>
+    <div id="ticket-sombra"><div id="ticket"><p id="ticket-cabeza"></p><ul id="lista"></ul></div></div>
+  </section>
+  <section class="escena" id="e4">
+    <div class="poste"><i></i></div>
+    <div class="foto"><img data-foto="4" alt=""></div>
+    <h2 class="titulo" id="cierre"></h2>
+    <p id="boton">Agenda por WhatsApp</p>
+    <p id="nombre-cierre"></p>
+  </section>
+  <p id="aviso"></p>
+
+<script>
+(() => {
+  const N = window.NEGOCIO;
+  const R = N.reel || {};
+  const base = window.BASE || new URL("../", location.href).href;
+  const $ = (id) => document.getElementById(id);
+  const crear = (etiqueta, texto, clase) => {
+    const el = document.createElement(etiqueta);
+    if (texto) el.textContent = texto;
+    if (clase) el.className = clase;
+    return el;
+  };
+
+  if (!N.galeria?.length) throw new Error("config.js necesita al menos una foto en galeria.");
+  const foto = (i) => new URL(N.galeria[i % N.galeria.length].src, base).href;
+  document.querySelectorAll("[data-foto]").forEach((img) => { img.src = foto(Number(img.dataset.foto)); });
+  const rapidas = [1, 5, 2].map(foto);
+  const precarga = rapidas.map((src) => Object.assign(new Image(), { src }));
+
+  // Los 3 servicios: los nombrados en reel.servicios o, si no hay, los primeros tres.
+  const servicios = R.servicios?.length
+    ? R.servicios.map((nombre) => {
+        const s = N.servicios.find((x) => x.nombre === nombre);
+        if (!s) throw new Error(`reel.servicios: no existe el servicio "${nombre}".`);
+        return s;
+      })
+    : N.servicios.slice(0, 3);
+  if (servicios.length !== 3) throw new Error("El reel necesita exactamente 3 servicios.");
+
+  const pesos = new Intl.NumberFormat("es-MX", { style: "currency", currency: N.moneda, maximumFractionDigits: 0 });
+  servicios.forEach((s) => {
+    const li = crear("li");
+    const renglon = crear("div", "", "renglon");
+    renglon.append(crear("span", "", "puntos"), crear("span", pesos.format(s.precio), "precio"));
+    li.append(crear("h3", s.nombre), renglon);
+    $("lista").append(li);
+  });
+
+  $("ciudad").textContent = N.ciudad;
+  $("ticket-cabeza").textContent = N.nombre;
+  $("nombre-cierre").textContent = `${N.nombre}, ${N.ciudad}`;
+  $("aviso").textContent = R.aviso || "";
+  $("aviso").hidden = !R.aviso;
+
+  // Títulos: un renglón por palabra (las cortas se unen) ajustados al ancho y alto.
+  const armar = (el, texto) => {
+    let pendiente = "";
+    texto.trim().split(/\s+/).forEach((palabra, i, todas) => {
+      pendiente = `${pendiente} ${palabra}`.trim();
+      if (palabra.length > 3 || i === todas.length - 1) { el.append(crear("span", pendiente)); pendiente = ""; }
+    });
+  };
+  const ajustar = (el, altoMax) => {
+    el.style.fontSize = "100px";
+    const lineas = [...el.children];
+    const ancho = Math.max(...lineas.map((l) => l.offsetWidth));
+    el.style.fontSize = `${Math.min((100 * el.clientWidth * 0.97) / ancho, altoMax / lineas.length)}px`;
+  };
+  armar($("titulo"), N.nombre);
+  armar($("cierre"), R.cierre || "Aparta tu lugar");
+
+  // Animación: funciones puras del tiempo.
+  const limitar = (x) => Math.min(1, Math.max(0, x));
+  const avance = (t, inicio, dura) => limitar((t - inicio) / dura);
+  const frenar = (p) => 1 - (1 - p) ** 3;
+  const mover = (el, css) => { el.style.transform = css; };
+  const sello = (el, p) => { el.style.opacity = p > 0 ? 1 : 0; mover(el, `scale(${1 + 0.45 * (1 - frenar(p))})`); };
+  const zoom = (img, p, de = 1.04, a = 1.14) => mover(img, `scale(${de + (a - de) * p})`);
+
+  const CORTES = [0, 3.8, 6.2, 11.2, 15]; // inicio de cada escena y final
+  window.DURACION = CORTES.at(-1);
+
+  window.pintar = (t) => {
+    const n = Math.min(3, CORTES.findLastIndex((c) => t >= c));
+    document.querySelectorAll(".escena").forEach((e, i) => { e.style.display = i === n ? "block" : "none"; });
+    const u = t - CORTES[n];
+    document.querySelectorAll(".poste i").forEach((f) => mover(f, `translateY(${(t * 150) % 192.333}px)`));
+
+    if (n === 0) {
+      // El nombre ya se ve en el primer cuadro (sirve de portada) y se asienta.
+      [...$("titulo").children].forEach((l, i) => mover(l, `scale(${1 + 0.08 * (1 - frenar(avance(u, i * 0.12, 0.5)))})`));
+      const img = document.querySelector("#e1 img");
+      zoom(img, u / 3.8);
+      mover(document.querySelector("#e1 .foto"), `translateY(${(1 - frenar(avance(u, 0.1, 0.7))) * 1250}px)`);
+      sello($("ciudad"), avance(u, 1.1, 0.25));
+    }
+    if (n === 1) {
+      const i = Math.min(2, Math.floor(u / 0.8));
+      if ($("rapida").src !== rapidas[i]) $("rapida").src = rapidas[i];
+      zoom($("rapida"), (u % 0.8) / 0.8, 1.02, 1.1);
+      $("franja").style.top = ["1500px", "300px", "1420px"][i];
+    }
+    if (n === 2) {
+      zoom(document.querySelector("#e3 img"), u / 5);
+      mover($("ticket-sombra"), `translateY(${(1 - frenar(avance(u, 0, 0.6))) * 1500}px) rotate(-1.2deg)`);
+      [...$("lista").children].forEach((li, i) => {
+        const inicio = 0.8 + i * 0.75;
+        li.style.opacity = frenar(avance(u, inicio, 0.2));
+        sello(li.querySelector(".precio"), avance(u, inicio + 0.2, 0.25));
+      });
+    }
+    if (n === 3) {
+      zoom(document.querySelector("#e4 img"), u / 3.8);
+      [...$("cierre").children].forEach((l, i) => sello(l, avance(u, 0.1 + i * 0.2, 0.3)));
+      const b = $("boton");
+      b.style.opacity = u >= 1 ? 1 : 0;
+      // Dos "presiones" del botón: la sombra se hunde.
+      const presion = Math.max(0, ...[1.9, 2.8].map((c) => 1 - Math.abs(u - c) / 0.18));
+      const caida = (1 - frenar(avance(u, 1, 0.35))) * 80;
+      mover(b, `translate(${18 * presion}px, ${caida + 18 * presion}px)`);
+      b.style.boxShadow = `${20 * (1 - presion)}px ${20 * (1 - presion)}px 0 var(--carbon)`;
+    }
+  };
+
+  window.listo = (async () => {
+    await Promise.all(['400 100px "Alfa"', '600 44px "Franklin"'].map((f) => document.fonts.load(f)));
+    await Promise.all([...document.querySelectorAll("img[data-foto]"), ...precarga].map((i) => i.decode()));
+    $("rapida").src = rapidas[0];
+    await $("rapida").decode();
+    document.querySelectorAll(".escena").forEach((e) => { e.style.display = "block"; });
+    ajustar($("titulo"), 430);
+    ajustar($("cierre"), 390);
+    window.pintar(0);
+  })();
+
+  // Vista previa en el navegador (render.js la desactiva).
+  if (!window.RENDER) window.listo.then(() => {
+    const t0 = performance.now();
+    const paso = (ahora) => { window.pintar(((ahora - t0) / 1000) % window.DURACION); requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  });
+})();
+</script>
+</body>
+</html>
