@@ -3,7 +3,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 
-const MUSICA_DB = -18;     // volumen aplicado a la música
+const MUSICA_DB = -8;      // volumen aplicado a la música cuando suena sola
+const MUSICA_CON_VOZ_DB = -18; // y cuando hay voz (además baja mientras habla)
 const FADE = 1;            // segundos de fade out de la música
 const MAX_LETRAS = 34;     // largo máximo de cada subtítulo
 
@@ -147,7 +148,7 @@ function argumentosAudio({ musica, voz }, duracion) {
   let n = 0;
   if (musica) {
     entradas.push("-stream_loop", "-1", "-i", musica); // se repite si es corta
-    filtros.push(`[${++n}:a]${formato},volume=${MUSICA_DB}dB,atrim=0:${duracion},` +
+    filtros.push(`[${++n}:a]${formato},volume=${voz ? MUSICA_CON_VOZ_DB : MUSICA_DB}dB,atrim=0:${duracion},` +
       `afade=t=out:st=${duracion - FADE}:d=${FADE}[musica]`);
   }
   if (voz) {

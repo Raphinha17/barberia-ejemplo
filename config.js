@@ -39,7 +39,8 @@ window.NEGOCIO = {
 
     // Opcionales. Rutas relativas a este archivo; "" = sin ese audio.
     // Usa solo audio que tengas derecho a publicar.
-    musica: "", // p. ej. "audio/musica.mp3"
+    // La carpeta audio/ no se sube al repositorio (ver .gitignore).
+    musica: "audio/musica.mp3",
     voz: "",    // p. ej. "audio/voz.wav" (máximo 15 s)
     // Subtítulos; [] = sin subtítulos. Dos formas (no las mezcles):
     //   ["Primera frase.", "Segunda frase."]  -> se acomodan solos según la voz

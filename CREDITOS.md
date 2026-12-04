@@ -1,4 +1,6 @@
-# Créditos de las fotos
+# Créditos
+
+## Fotos
 
 Licencias revisadas el 30 de noviembre de 2026 en la página de cada foto. Ninguna era Unsplash+ ni de pago.
 
@@ -15,3 +17,15 @@ Estas licencias cubren la foto. No dan por sí mismas permisos sobre marcas, obr
 | `img/foto-4.webp` | František Čaník | https://unsplash.com/photos/a-wooden-table-topped-with-lots-of-different-types-of-scissors-Xb_6OTCCnXo | Unsplash | Recorte (deja fuera los logotipos) y ajuste de color |
 | `img/foto-5.webp` | Nikolaos Dimou | https://www.pexels.com/photo/gray-hand-tool-1319459/ | Pexels | Recorte (deja fuera el texto de las guías) y tono más cálido |
 | `img/foto-6.webp` | Brian Silva | https://www.pexels.com/photo/man-receiving-haircut-at-barbershop-39559269/ | Pexels | Recorte y tono más cálido |
+
+## Música
+
+Licencia revisada el 30 de noviembre de 2026 en la página de la pista.
+
+| Archivo | Título y autor | Página de la pista | Licencia | Cambios |
+|---|---|---|---|---|
+| `audio/musica.mp3` | "Swinging Brass.wav", de Sandra.th (Freesound) | https://freesound.org/people/Sandra.th/sounds/580851/ | CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ | Primeros 30 s de la vista previa MP3 (https://cdn.freesound.org/previews/580/580851_13025143-hq.mp3), sin recomprimir |
+
+- CC0 permite copiar, modificar y distribuir, también con fines comerciales, sin pedir permiso ni dar atribución. No afecta derechos de marca, patente, publicidad o privacidad de terceros, y no ofrece garantías.
+- La CC0 es lo que declara quien subió la pista. Su descripción menciona un loop de batería, sección de metales, guitarra y sintetizador, hechos en Cubase, pero no aclara el origen de esos sonidos.
+- `audio/` está en `.gitignore`: el archivo no se sube al repositorio.
